@@ -187,17 +187,18 @@ section + section{border-top:1px solid var(--line)}
 .subtot{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:14px;font-weight:600;border-top:1.5px dashed var(--line-2);margin-top:6px}
 .subtot .a{letter-spacing:-.015em}
 .muted{padding:14px 0 4px;font-size:13.5px;color:var(--ink-3)}
-.total{background:var(--accent-soft);padding:20px 22px;border-top:1px solid var(--accent-ring);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.total .lbl{font-size:13px;color:var(--ink-2)}
-.total .lbl small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
-.total .amt{font-size:clamp(24px,3.4vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.05;text-align:right}
+.total{background:var(--accent-soft);padding:19px 22px 21px;border-top:1px solid var(--accent-ring)}
+.total .lbl{font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.total .lbl small{font-size:11.5px;color:var(--ink-3)}
+.total .amt{font-size:clamp(25px,3.1vw,31px);font-weight:700;letter-spacing:-.03em;line-height:1.12;margin-top:7px;text-wrap:balance}
 .sum-foot{padding:14px 22px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
 
 /* mobile bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;background:var(--surface);background:color-mix(in srgb, var(--surface) 95%, transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line-2);padding:11px 20px calc(11px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px}
 @media (max-width:980px){.bar{display:flex}body{padding-bottom:78px}}
+.bar > div{min-width:0}
 .bar .l{font-size:10.5px;color:var(--ink-3);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.bar .v{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.25}
+.bar .v{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.25}
 .bar button{font:inherit;font-size:13.5px;font-weight:600;background:var(--accent);color:var(--on-accent);border:0;border-radius:100px;padding:10px 18px;cursor:pointer}
 .bar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -351,17 +352,17 @@ footer{border-top:1px solid var(--line);background:var(--sunken)}
             </div>
             <p class="foot">Voorbeelden, niets ligt vast. Wat we draaien bepalen we samen, de invulling blijft bewust open.</p>
           </div>
-
-          <div class="dash-plain"></div>
-
-          <div class="blk">
-            <h3>Add ons</h3>
-            <p class="sub">Los bij te zetten, alleen als je ze nodig hebt.</p>
-            <div class="addons" id="addons"></div>
-            <p class="addon-note">Eigen stem inspreken kan ook. Dat doen we op de draaidag zelf en de verwerking zit al in de montage uren.</p>
-          </div>
-
         </div>
+
+        <div class="dash-plain"></div>
+
+        <div class="blk">
+          <h3>Add ons</h3>
+          <p class="sub">Los bij te zetten, ook als je de uitbreiding niet meeneemt.</p>
+          <div class="addons" id="addons"></div>
+          <p class="addon-note">Eigen stem inspreken kan ook. Dat doen we op de draaidag zelf en de verwerking zit al in de montage uren.</p>
+        </div>
+
       </div>
 
       <aside class="summary" id="summary">
@@ -410,7 +411,7 @@ footer{border-top:1px solid var(--line);background:var(--sunken)}
       <div class="rate"><div class="n">Halve montagedag<small>Vier uur post productie</small></div><div class="v num">€ 420</div></div>
       <div class="rate"><div class="n">Startkost per project<small>Voorbereiding, data handling en drie jaar online backup</small></div><div class="v num">€ 150</div></div>
       <div class="rate"><div class="n">Voice over artiest<small>Afhankelijk van het gebruik, twee tot drie jaar</small></div><div class="v num">€ 200 tot € 400</div></div>
-      <div class="rate"><div class="n">Studio<small>Afhankelijk van noden en wensen</small></div><div class="v num">€ 400 tot € 800</div></div>
+      <div class="rate"><div class="n">Studio locatie<small>Huur van een studio, afhankelijk van noden en wensen</small></div><div class="v num">€ 400 tot € 800</div></div>
       <div class="rate"><div class="n">Eigen voice over<small>Opgenomen op de draaidag, verwerking zit in de montage</small></div><div class="v num">Inbegrepen</div></div>
     </div>
     <div class="transp">
@@ -471,7 +472,7 @@ footer{border-top:1px solid var(--line);background:var(--sunken)}
   ];
   var ADDONS = [
     { id:'vo',     t:'Voice over artiest', n:'Twee tot drie jaar gebruik, afhankelijk van de inzet.', p:[200,400] },
-    { id:'studio', t:'Studio',             n:'Afhankelijk van noden en wensen.',                      p:[400,800] },
+    { id:'studio', t:'Studio locatie',     n:'Huur van een studio, afhankelijk van noden en wensen.', p:[400,800] },
     { id:'edit',   t:'Extra montagedag',   n:'Meer snippets of extra varianten per platform.',        p:[POST,POST] }
   ];
 
@@ -523,10 +524,10 @@ footer{border-top:1px solid var(--line);background:var(--sunken)}
           a:[e.shoot,e.shoot] },
         { l:'Montage concepten', s:(e.id==='half' ? 'Eén montagedag, richtprijs' : 'Anderhalve tot twee montagedagen, richtprijs'), a:e.post }
       ]});
-      var picked = ADDONS.filter(function(a){ return state.addons.indexOf(a.id) > -1; });
-      if(picked.length){
-        g.push({ title:'Add ons', rows: picked.map(function(a){ return { l:a.t, s:a.n, a:a.p }; }) });
-      }
+    }
+    var picked = ADDONS.filter(function(a){ return state.addons.indexOf(a.id) > -1; });
+    if(picked.length){
+      g.push({ title:'Add ons', rows: picked.map(function(a){ return { l:a.t, s:a.n, a:a.p }; }) });
     }
     var lo = 0, hi = 0;
     g.forEach(function(x){ x.rows.forEach(function(r){ lo += r.a[0]; hi += r.a[1]; }); });
@@ -547,7 +548,7 @@ footer{border-top:1px solid var(--line);background:var(--sunken)}
       });
       if(g.sub) html += '<div class="subtot"><span>Subtotaal basis</span><span class="a num">' + money(g.sub[0], g.sub[1]) + '</span></div>';
     });
-    if(!state.on) html += '<div class="muted">Uitbreiding en add ons staan uit. Enkel de basis wordt gerekend.</div>';
+    if(!state.on) html += '<div class="muted">Uitbreiding staat uit. Add ons kan je los blijven aanvinken.</div>';
     document.getElementById('lines').innerHTML = html;
 
     var t = money(c.lo, c.hi);
